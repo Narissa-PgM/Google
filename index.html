@@ -125,7 +125,7 @@ footer{text-align:center;font-size:12.5px;color:var(--soft);padding:18px 10px 30
 </header>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 <main id="main"></main>
-<footer>Work sample by Narissara Khomkhai · narissa-pgm.github.io/Google · Sample data only</footer>
+<footer>Work sample by Narissara Khomkhai · <a href="https://narissa-pgm.github.io/Google/career-profile.html" target="_blank" rel="noopener">Career profile</a> · Sample data only</footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title"><div class="dh"><div><h3 id="dlg-title"></h3><div class="th" id="dlg-th"></div></div><button type="button" id="dlg-x">Close</button></div><div class="db" id="dlg-b"></div></dialog>
 
@@ -134,6 +134,7 @@ footer{text-align:center;font-size:12.5px;color:var(--soft);padding:18px 10px 30
 const $=s=>document.querySelector(s);
 const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
 const m=n=>'฿'+fmt(n)+'M';
+const mk=n=>n<1?'฿'+Math.round(n*1000)+'K':m(n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- SAMPLE DATA ---------- */
@@ -206,6 +207,28 @@ const SOPS=[
  {id:'SOP-08',n:'Start a small project',th:'เริ่มโครงการขนาดเล็ก',own:'Business PM',trig:'Facility manager assigns a project',t:'1 working day to kick off',steps:['Write a one-paragraph brief with goal, budget and due date','List the vendors, permits and safety steps needed','Add it to the project board','Share a weekly status line until done'],chk:'Brief agreed with the facility manager',esc:'Facility manager if budget or date is at risk'}
 ];
 
+const KPIS=[
+ {k:'fa',n:'OPEX forecast accuracy',th:'ความแม่นยำของการพยากรณ์',t:'within ±3%',v:'2.2% under',st:'ok',tr:[4.1,3.6,3.0,2.7,2.4,2.2],good:'down',def:'Difference between the forecast and the year-end actual, divided by the actual. Checked each quarter.',own:'Business PM'},
+ {k:'cap',n:'CAPEX against budget',th:'งบลงทุนเทียบงบประมาณ',t:'0% or under',v:'+1.2%',st:'warn',tr:[-0.4,-0.2,0.3,0.9,1.4,1.2],good:'down',def:'Total CAPEX forecast minus total budget, divided by budget.',own:'Business PM with project owners'},
+ {k:'inv',n:'Invoice approval time',th:'ระยะเวลาอนุมัติใบแจ้งหนี้',t:'2 working days',v:'1.8 days',st:'ok',tr:[3.4,3.0,2.6,2.2,2.0,1.8],good:'down',def:'Average working days from invoice receipt to approval.',own:'Business PM'},
+ {k:'ret',n:'Invoices returned for errors',th:'ใบแจ้งหนี้ที่ถูกส่งคืน',t:'under 5%',v:'6.5%',st:'bad',tr:[9.0,8.4,7.9,7.2,6.9,6.5],good:'down',def:'Invoices sent back to vendors divided by all invoices received.',own:'Business PM with vendors'},
+ {k:'quo',n:'Quote turnaround',th:'ระยะเวลาขอใบเสนอราคา',t:'5 working days',v:'4.6 days',st:'ok',tr:[6.8,6.1,5.5,5.0,4.8,4.6],good:'down',def:'Working days from an approved request to a completed quote comparison.',own:'Business PM'},
+ {k:'po',n:'Purchase orders matching the invoice',th:'ใบสั่งซื้อที่ตรงกับใบแจ้งหนี้',t:'98% or more',v:'97.4%',st:'warn',tr:[94.0,95.1,95.8,96.6,97.0,97.4],good:'up',def:'Invoices whose amount and quantities match the purchase order on first check.',own:'Business PM'},
+ {k:'sow',n:'Contracts with a signed SOW',th:'สัญญาที่มีขอบเขตงานลงนามแล้ว',t:'100%',v:'88%',st:'warn',tr:[63,63,75,75,88,88],good:'up',def:'Active contracts with a current signed statement of work, divided by all active contracts.',own:'Business PM'},
+ {k:'sla',n:'Vendors meeting service levels',th:'ผู้ให้บริการที่ผ่านเกณฑ์บริการ',t:'all vendors at 90% or more',v:'6 of 7',st:'warn',tr:[71,71,86,86,86,86],good:'up',def:'Active vendors at or above 90% of their agreed service levels in the quarter.',own:'Business PM with the facility manager'},
+ {k:'iss',n:'Vendor issues closed within 7 days',th:'ปัญหาที่ปิดได้ภายใน 7 วัน',t:'90% or more',v:'75%',st:'bad',tr:[60,65,70,70,75,75],good:'up',def:'Vendor issues closed within seven days of being logged, divided by all issues closed.',own:'Business PM'},
+ {k:'prj',n:'Small projects on time and on budget',th:'โครงการเสร็จตรงเวลาและในงบ',t:'90% or more',v:'100%',st:'ok',tr:[80,80,86,88,90,100],good:'up',def:'Projects closed by their due date and within budget, divided by all projects closed.',own:'Business PM'}
+];
+const ROI=[
+ {n:'Three-quote rule for non-contract purchases',th:'กฎสามใบเสนอราคา',c:0.12,b:0.72,y:1,how:'About ฿12M a year of purchases sit outside main contracts. Comparing three quotes typically saves around 6%, or ฿0.72M. The cost is staff time for the extra quotes, about ฿0.12M.'},
+ {n:'Bilingual invoice checklist',th:'รายการตรวจใบแจ้งหนี้สองภาษา',c:0.05,b:0.25,y:1,how:'Fewer returned invoices means less rework and no late-payment charges. Estimated benefit ฿0.25M a year: ฿0.15M in charges avoided and ฿0.10M in staff time. The cost covers translation and vendor briefings.'},
+ {n:'Contract renewals planned 90 days ahead',th:'วางแผนต่อสัญญาล่วงหน้า 90 วัน',c:0.08,b:0.40,y:1,how:'Planning early avoids short-notice rates and gaps in service. Estimated ฿0.40M a year across the eight main contracts. The cost is about five days of work per renewal, around ฿80K a year.'},
+ {n:'Automated monthly forecast template',th:'แม่แบบพยากรณ์อัตโนมัติ',c:0.15,b:0.18,y:1,how:'Loading actuals and variances automatically saves about three working days a month, worth about ฿0.18M a year, and reduces copy errors. The setup cost is about ฿0.15M.'},
+ {n:'Hall B lighting to LED',th:'เปลี่ยนไฟอาคาร B เป็น LED',c:2.1,b:0.8,y:5,how:'Energy savings of about ฿0.7M a year plus ฿0.1M in lamp replacement. Five-year view, before any utility rebate.'},
+ {n:'Chiller efficiency upgrade',th:'ปรับปรุงเครื่องทำน้ำเย็น',c:33.4,b:6.8,y:10,how:'Forecast cost ฿33.4M including change orders. Expected energy savings about ฿6.8M a year. Ten-year view because chillers last well beyond that.'}
+];
+const roiCalc=r=>({roi:(r.b*r.y-r.c)/r.c*100,pay:r.c/r.b*12});
+
 /* ---------- THREE KEYS ---------- */
 const VALUES=[
  ['Focus on the user and all else will follow','The site teams and the people who rely on the servers are the users here. Every process should save them time.'],
@@ -220,6 +243,7 @@ const KEYS={
  budget:{sm:['One forecast for every OPEX line and CAPEX project','Variance to budget by line, and forecast accuracy','Monthly update in half a day','Ties directly to finance close','Update on the third working day','Compare forecast with actual each quarter','Move funds early when a line is clearly over or under'],val:[1,3],sw:[['Fixed-fee contracts make OPEX steady','Clear CAPEX project owners'],['Chiller project trending over budget','Training spend is behind plan'],['Energy savings from the chiller upgrade','Better spares planning'],['Baht and import price swings','Late change orders']]},
  vendors:{sm:['Every vendor has a scorecard and one owner','Service level, quality, invoice accuracy and response time','Quarterly review in a one-hour meeting','Strong vendors keep the site running','Issues logged the same day','Quarterly scorecard review','Rebid when a score stays below 3.5 for two quarters'],val:[2,0],sw:[['Most vendors above 4 out of 5','Same-day issue logging'],['Chiller vendor below target','Some certificates arrive late'],['Local vendors growing in the region','Shared scorecards across sites'],['Key-person risk at small vendors','Labour cost changes']]},
  projects:{sm:['Each small project has a brief, budget and due date','On-time and on-budget delivery','Weekly one-line status','Clears the facility manager\'s backlog','Kick off within one day of assignment','Close-out note for each project','Adjust the intake form after every five projects'],val:[1,3],sw:[['Simple board everyone can read','Quick kick-off'],['Projects compete with daily work','Some quotes take longer than planned'],['Bundle small jobs for better prices','Use the same vendors as main contracts'],['Permits and safety steps missed','Scope creep']]},
+ kpi:{sm:['Ten KPIs and six ROI cases on one page','Each KPI has a target, a trend and an owner. Each ROI case shows cost, benefit and payback','Uses figures the site already reports each month','Shows the facility manager where effort pays back most','KPIs monthly, ROI reviewed before each spending decision','Compare ROI estimates with actual savings after 6 and 12 months','Retire KPIs nobody uses and add one when a new risk appears'],val:[1,3],sw:[['Clear targets and owners','ROI tied to real spend lines'],['Two KPIs still below target','Savings estimates need a baseline'],['Energy savings from upgrades','Share KPIs with other APAC sites'],['Savings counted twice across cases','Targets set without site input']]},
  sop:{sm:['Eight standard procedures cover the core duties','Time per procedure and how often it is followed','One page each, in Thai and English','Makes the work repeatable and easy to hand over','Review each SOP every six months','Ask users what slows them down','Update the SOP before changing the tool'],val:[0,3],sw:[['Clear owners and triggers','Short, numbered steps'],['Not yet tested with every vendor','Some steps rely on email'],['Training for new site staff','Template sharing across sites'],['Procedures drift if not reviewed','Workarounds under time pressure']]}
 };
 const SMLAB=['Specific','Measurable','Achievable','Relevant','Time-bound','Evaluate','Readjust'];
@@ -277,6 +301,7 @@ const PAGES=[
  {id:'budget',t:'Budget and forecast',th:'งบประมาณและการพยากรณ์',subs:[['bud-opex','OPEX by line'],['bud-capex','CAPEX by project'],['bud-charts','Charts']]},
  {id:'vendors',t:'Vendors',th:'ผู้ให้บริการ',subs:[['ven-score','Vendor scorecard'],['ven-issues','Issue log']]},
  {id:'projects',t:'Small projects',th:'โครงการขนาดเล็ก',subs:[['prj-board','Project board']]},
+ {id:'kpi',t:'KPIs and ROI',th:'ตัวชี้วัดและผลตอบแทน',subs:[['kpi-card','KPI scorecard'],['kpi-roi','Return on investment']]},
  {id:'sop',t:'SOP library',th:'คู่มือการปฏิบัติงาน',subs:[['sop-list','Eight procedures']]}
 ];
 const pill=(txt,c)=>`<span class="pill p-${c}">${esc(txt)}</span>`;
@@ -372,7 +397,26 @@ function pgSop(p){
  `<h3 id="sop-list">Eight procedures<span class="th">ขั้นตอนการปฏิบัติงานแปดเรื่อง</span></h3>
  <div class="soplist">${SOPS.map((s,i)=>`<div class="card sop click" data-x="sop-${i}" tabindex="0"><div class="no">${s.id}</div><div class="nm">${s.n}</div><div style="font-size:12.5px;color:var(--soft)">${s.th}</div><div class="tm">${s.t}</div><div class="more">Open procedure</div></div>`).join('')}</div>`;
 }
-const RENDER={overview:pgOverview,sow:pgSow,p2p:pgP2p,budget:pgBudget,vendors:pgVendors,projects:pgProjects,sop:pgSop};
+function spark(a,good){const w=90,h=26,mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1,X=i=>4+i*(w-8)/(a.length-1),Y=v=>h-4-(v-mn)/r*(h-8);const up=a[a.length-1]>a[0],ok=(good==='up')===up;return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${ok?'#2a7d74':'#a8433d'}" stroke-width="2"/><circle cx="${X(a.length-1)}" cy="${Y(a[a.length-1])}" r="2.5" fill="${ok?'#2a7d74':'#a8433d'}"/></svg>`}
+function roiChart(w,h,big){const rows=ROI.map(r=>({...r,...roiCalc(r)})),pad=big?250:8,rh=(h-10)/rows.length,mx=Math.max(...rows.map(r=>r.roi)),X=v=>pad+v/mx*(w-pad-(big?70:10));let s=`<svg viewBox="0 0 ${w} ${h}" class="thumb" role="img" aria-label="Return on investment by improvement">`;rows.forEach((r,i)=>{const y=5+i*rh;if(big)s+=`<text x="${pad-8}" y="${y+rh/2+4}" font-size="12" text-anchor="end" fill="#1f2a33">${esc(r.n)}</text>`;s+=`<rect x="${pad}" y="${y+rh*.22}" width="${Math.max(2,X(r.roi)-pad)}" height="${rh*.56}" rx="3" fill="#2a7d74"><title>${esc(r.n)} ROI ${Math.round(r.roi)}%</title></rect>`;if(big)s+=`<text x="${X(r.roi)+6}" y="${y+rh/2+4}" font-size="11" fill="#5a6b78">${Math.round(r.roi)}%</text>`});return s+'</svg>'}
+CHARTS.roi={t:'Return on investment by improvement',th:'ผลตอบแทนการลงทุนตามโครงการ',f:()=>roiChart(720,300,true)+'<p>Small process changes pay back fastest. The chiller upgrade has the largest saving in baht but needs a ten-year view to show its return.</p>'};
+function pgKpi(p){
+ const rows=ROI.map(r=>({...r,...roiCalc(r)})), tb=ROI.reduce((a,r)=>a+r.b,0), tc=ROI.reduce((a,r)=>a+r.c,0);
+ const on=KPIS.filter(k=>k.st==='ok').length;
+ return header(p,'Measuring the work','Ten KPIs that show whether the business side of the site is healthy, and six improvement cases with their cost, benefit and payback, so spending decisions rest on numbers.')+
+ `<h3 id="kpi-card">KPI scorecard<span class="th">ตารางตัวชี้วัด</span></h3>
+ <div class="grid g4" style="margin-bottom:12px"><div class="card kpi"><div class="l">KPIs on target</div><div class="v">${on} of ${KPIS.length}</div><div class="s">Monthly, from the site’s own reports</div></div><div class="card kpi"><div class="l">Improving over 6 months</div><div class="v">${KPIS.filter(k=>{const a=k.tr;return k.good==='up'?a[5]>=a[0]:a[5]<=a[0]}).length} of ${KPIS.length}</div><div class="s">Over the last six months</div></div><div class="card kpi"><div class="l">Below target</div><div class="v">${KPIS.filter(k=>k.st==='bad').length}</div><div class="s bad">Invoices returned, issues closed in 7 days</div></div><div class="card kpi"><div class="l">Close to target</div><div class="v">${KPIS.filter(k=>k.st==='warn').length}</div><div class="s warn">Plans in place for each</div></div></div>
+ <div class="tw"><table><thead><tr><th>KPI</th><th>Target</th><th class="n">Now</th><th>Last 6 months</th><th>Status</th><th>Owner</th></tr></thead><tbody>
+ ${KPIS.map((k,i)=>`<tr class="click" data-x="kpi-${i}" tabindex="0"><td>${k.n}<br><span style="font-size:12px;color:var(--soft)">${k.th}</span></td><td>${k.t}</td><td class="n"><b>${k.v}</b></td><td>${spark(k.tr,k.good)}</td><td>${pill(k.st==='ok'?'On target':k.st==='warn'?'Close':'Below target',k.st)}</td><td style="font-size:13px">${k.own}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h3 id="kpi-roi">Return on investment<span class="th">ผลตอบแทนการลงทุน</span></h3>
+ <div class="grid g3" style="margin-bottom:12px"><div class="card kpi"><div class="l">Annual benefit, six cases</div><div class="v">${m(tb)}</div><div class="s">Estimated, before tax</div></div><div class="card kpi"><div class="l">One-time cost, six cases</div><div class="v">${m(tc)}</div><div class="s">Mostly the chiller upgrade</div></div><div class="card click thumbwrap" data-c="roi" tabindex="0"><span class="zoom">Enlarge</span><b style="font-size:14px">ROI by improvement</b>${roiChart(360,120,false)}</div></div>
+ <div class="tw"><table><thead><tr><th>Improvement</th><th class="n">Cost</th><th class="n">Benefit a year</th><th class="n">View</th><th class="n">ROI</th><th class="n">Payback</th></tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr class="click" data-x="roi-${i}" tabindex="0"><td>${r.n}<br><span style="font-size:12px;color:var(--soft)">${r.th}</span></td><td class="n">${mk(r.c)}</td><td class="n">${mk(r.b)}</td><td class="n">${r.y} yr</td><td class="n"><b>${Math.round(r.roi)}%</b></td><td class="n">${r.pay<24?r.pay.toFixed(1)+' months':(r.pay/12).toFixed(1)+' years'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="legend">ROI = (benefit a year × years in view − cost) ÷ cost. Payback = cost ÷ benefit a year. All figures are synthetic estimates in baht.</p>`;
+}
+const RENDER={kpi:pgKpi,overview:pgOverview,sow:pgSow,p2p:pgP2p,budget:pgBudget,vendors:pgVendors,projects:pgProjects,sop:pgSop};
 
 /* ---------- POPUP DETAILS ---------- */
 function detail(k){
@@ -388,6 +432,8 @@ function detail(k){
  if(r=k.match(/^opex-(\w+)$/)){const o=OPEX.find(x=>x.k===r[1]);const mx=Math.max(...o.a,o.f);return {t:o.n,th:o.th,b:`<div class="meta"><div><b>Budget</b>${m(o.b)}</div><div><b>Forecast full year</b>${m(fy(o))}</div></div><p>${o.why}</p><svg viewBox="0 0 360 90" class="thumb" role="img" aria-label="Monthly spend">${[...o.a,o.f].map((v,i)=>`<rect x="${6+i*29}" y="${80-v/mx*70}" width="20" height="${v/mx*70}" rx="3" fill="${i<11?'#1f5f8b':'#b8cfe0'}"><title>${MONTHS[i]} ฿${v}M</title></rect>`).join('')}</svg><div class="legend"><span><i style="background:#1f5f8b"></i>Actual</span><span><i style="background:#b8cfe0"></i>December forecast</span></div>`}}
  if(r=k.match(/^cap-(\d)$/)){const c=CAPEX[+r[1]];const notes=['Batteries delivered and two of three strings replaced. Final string in January.','Crane lift moved two weeks by permit timing, which added standby costs. Change order 2 is in review.','Sensors installed. Calibration certificates due December 11.','Design approved. Work starts after the year-end change freeze.','SOW in draft with the vendor. PO to be raised in January.'];return {t:c.n,th:c.th,b:`<div class="meta"><div><b>Budget</b>${m(c.b)}</div><div><b>Committed</b>${m(c.c)}</div><div><b>Forecast</b>${m(c.f)}</div><div><b>Status</b>${c.st}</div></div><p>${notes[+r[1]]}</p>`}}
  if(r=k.match(/^ven-(\d)$/)){const v=VENDORS[+r[1]];return {t:v.n,th:'ผู้ให้บริการ',b:`<div class="meta"><div><b>Service</b>${v.cat}</div><div><b>SOW</b>${v.sow}</div><div><b>PO</b>${v.po}</div><div><b>Renewal</b>${v.ren}</div><div><b>Service level</b>${v.sla===null?'Not started':v.sla+'%'}</div><div><b>Score out of 5</b>${v.score===null?'Not started':v.score}</div></div><p>Scorecards cover service level, quality of work, invoice accuracy and response time. They are reviewed with each vendor once a quarter.</p>`}}
+ if(r=k.match(/^kpi-(\d+)$/)){const x=KPIS[+r[1]];return {t:x.n,th:x.th,b:`<div class="meta"><div><b>Target</b>${x.t}</div><div><b>Now</b>${x.v}</div><div><b>Owner</b>${x.own}</div><div><b>Reviewed</b>Monthly</div></div><p><b>Definition</b><br>${x.def}</p><p><b>Last six months</b></p>${spark(x.tr,x.good).replace('width="90" height="26"','width="100%" height="80"')}<p style="font-size:13px;color:var(--soft)">Values, oldest first: ${x.tr.join(', ')}</p>`}}
+ if(r=k.match(/^roi-(\d)$/)){const x=ROI[+r[1]],c=roiCalc(x);return {t:x.n,th:x.th,b:`<div class="meta"><div><b>One-time cost</b>${mk(x.c)}</div><div><b>Benefit a year</b>${mk(x.b)}</div><div><b>ROI over ${x.y} year${x.y>1?'s':''}</b>${Math.round(c.roi)}%</div><div><b>Payback</b>${c.pay<24?c.pay.toFixed(1)+' months':(c.pay/12).toFixed(1)+' years'}</div></div><p><b>How the estimate is built</b><br>${x.how}</p><p><b>Check after</b><br>Compare the estimate with actual savings at 6 and 12 months, and update this case.</p>`}}
  if(r=k.match(/^sop-(\d)$/)){const s=SOPS[+r[1]];return {t:s.id+' · '+s.n,th:s.th,b:`<div class="meta"><div><b>Owner</b>${s.own}</div><div><b>Standard time</b>${s.t}</div><div><b>Trigger</b>${s.trig}</div><div><b>Check</b>${s.chk}</div></div><p><b>Steps</b></p><ol>${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Escalate to</b><br>${s.esc}</p>`}}
  return null;
 }
@@ -406,7 +452,7 @@ function show(id,sub,instant){
   const t=sub?document.getElementById(sub):null;
   const y=t?t.getBoundingClientRect().top+window.pageYOffset-nav.offsetHeight-10:0;
   window.scrollTo({top:y,behavior:'instant'});
-  if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+  try{if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);}catch(e){}
   main.classList.remove('fade');
  };
  if(instant){go();return}
@@ -427,6 +473,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[tabindex="0"]')){e.preventDefault();e.target.click()}});
 const start=(location.hash||'').slice(1);
 show(PAGES.some(p=>p.id===start)?start:'overview',null,true);
+window.PortfolioEvidence={open:function(id,n){const p=PAGES.find(x=>x.id===id)||PAGES[0];show(p.id,(p.subs[n]||[])[0],true)}};
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&PAGES.some(p=>p.id===h))show(h)});
 })();
 </script>

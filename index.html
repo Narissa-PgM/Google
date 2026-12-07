@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Operations Business Plan · Work sample by Narissara Khomkhai</title>
+<style>
+:root{--ink:#1f2a33;--soft:#5a6b78;--line:#d9e1e7;--bg:#f6f8fa;--card:#fff;--blue:#1f5f8b;--blue2:#e8f1f8;--teal:#2a7d74;--teal2:#e5f3f1;--amber:#b7791f;--amber2:#fbf2e2;--red:#a8433d;--red2:#f8e9e8;--navy:#213d50}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Cambria,Georgia,serif;font-size:16px;line-height:1.5}
+a{color:var(--blue)}
+button{font-family:inherit}
+header.top{background:var(--navy);color:#fff;padding:18px 28px 14px}
+header.top .who{font-size:13px;opacity:.85;letter-spacing:.02em}
+header.top h1{margin:4px 0 2px;font-size:26px;font-weight:700}
+header.top .th{font-size:15px;opacity:.85}
+.note{font-size:12.5px;opacity:.8;margin-top:6px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;padding:0 18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tab{position:relative}
+.tab>button{background:none;border:0;padding:13px 14px 11px;font-size:15px;color:var(--ink);cursor:pointer;border-bottom:3px solid transparent;text-align:left}
+.tab>button small{display:block;font-size:11.5px;color:var(--soft)}
+.tab>button[aria-current="page"]{border-bottom-color:var(--blue);color:var(--blue);font-weight:700}
+.tab>button:hover{background:var(--blue2)}
+.dd{display:none;position:absolute;left:0;top:100%;min-width:270px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(31,42,51,.14);padding:6px;z-index:30}
+.tab:hover .dd,.tab:focus-within .dd{display:block}
+.dd .here{font-size:11.5px;color:var(--soft);padding:4px 10px}
+.dd button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:6px;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.dd button:hover{background:var(--blue2);color:var(--blue)}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 40px;transition:opacity .18s ease}
+main.fade{opacity:0}
+.page{display:none}.page.on{display:block}
+h2{font-size:24px;margin:4px 0 2px;color:var(--navy)}
+h2 .th,h3 .th{font-weight:400;color:var(--soft);font-size:15px;margin-left:8px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--navy)}
+.lead{color:var(--soft);margin:2px 0 14px;max-width:880px}
+.duty{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:999px;padding:2px 10px;font-size:12.5px;margin-bottom:6px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.g4,.g3{grid-template-columns:1fr}nav.tabs{flex-wrap:nowrap;overflow-x:auto}.tab>button small{display:none}.dd{display:none!important}main{padding:16px 14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:26px;font-weight:700;color:var(--navy)}
+.kpi .l{font-size:13px;color:var(--soft)}
+.kpi .s{font-size:12.5px;margin-top:2px}
+.ok{color:var(--teal)}.warn{color:var(--amber)}.bad{color:var(--red)}
+.click{cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.click:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(31,95,139,.12)}
+.click:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.more{font-size:12px;color:var(--blue);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef3f7;font-size:12.5px;color:var(--navy)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click:hover td{background:#f3f8fc}
+.tw{border:1px solid var(--line);border-radius:10px;overflow:auto}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;white-space:nowrap}
+.p-ok{background:var(--teal2);color:var(--teal)}.p-warn{background:var(--amber2);color:var(--amber)}.p-bad{background:var(--red2);color:var(--red)}.p-info{background:var(--blue2);color:var(--blue)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.key{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.key b{color:var(--blue)}
+.key:hover{border-color:var(--blue);background:var(--blue2)}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.step{flex:1 1 110px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;position:relative;min-width:110px}
+.step .c{font-size:22px;font-weight:700;color:var(--navy)}
+.step .t{font-size:13px}
+.step .d{font-size:11.5px;color:var(--soft)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-6px;top:50%;width:6px;height:2px;background:var(--line)}
+.thumb{width:100%;height:auto;display:block}
+.thumbwrap{position:relative}
+.thumbwrap .zoom{position:absolute;right:8px;top:6px;font-size:11.5px;color:var(--blue);background:#fffd;border-radius:4px;padding:0 6px}
+.bar{height:8px;background:#edf1f4;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.board{grid-template-columns:1fr}}
+.col{background:#eef3f7;border-radius:10px;padding:8px}
+.col h4{margin:2px 4px 8px;font-size:13.5px;color:var(--navy)}
+.tk{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13.5px}
+.tk .m{font-size:12px;color:var(--soft)}
+.soplist{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.soplist{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.soplist{grid-template-columns:1fr}}
+.sop .no{font-size:12px;color:var(--soft)}
+.sop .nm{font-weight:700;color:var(--navy)}
+.sop .tm{font-size:12.5px;color:var(--teal)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+.pn button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;font-size:14px;max-width:48%;text-align:left}
+.pn button:hover{border-color:var(--blue);background:var(--blue2)}
+.pn small{display:block;color:var(--soft);font-size:11.5px}
+dialog{border:0;border-radius:14px;padding:0;max-width:760px;width:calc(100% - 28px);box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink)}
+dialog::backdrop{background:rgba(25,38,48,.45)}
+.dh{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h3{margin:0;color:#fff;font-size:19px}
+.dh .th{color:#d6e2ea}
+.dh button{background:none;border:1px solid #fff6;color:#fff;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:14px}
+.db{padding:16px 18px 20px;max-height:72vh;overflow:auto}
+.db ol{padding-left:22px;margin:6px 0}.db li{margin:3px 0}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 10px}
+@media(max-width:560px){.meta{grid-template-columns:1fr}}
+.meta div{background:#f3f6f9;border-radius:8px;padding:7px 10px;font-size:13.5px}
+.meta b{display:block;font-size:11.5px;color:var(--soft);font-weight:400}
+.sm{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+@media(max-width:700px){.sm{grid-template-columns:repeat(2,1fr)}}
+.sm div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;background:#fff}
+.sm div b{display:block;font-size:22px;color:var(--blue);line-height:1}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw div{border-radius:8px;padding:10px;font-size:13.5px}
+.sw h5{margin:0 0 4px;font-size:13px}
+.sw ul{margin:0;padding-left:18px}
+.s1{background:var(--teal2)}.s2{background:var(--amber2)}.s3{background:var(--blue2)}.s4{background:var(--red2)}
+.val{border-left:4px solid var(--blue);background:#f3f8fc;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:8px;font-size:14px}
+.val b{color:var(--navy)}
+.legend{font-size:12px;color:var(--soft);display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:4px}
+footer{text-align:center;font-size:12.5px;color:var(--soft);padding:18px 10px 30px}
+@media (prefers-reduced-motion: reduce){main{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="who">Work sample by Narissara Khomkhai</div>
+  <h1>Site Operations Business Plan</h1>
+  <div class="th">แผนธุรกิจการปฏิบัติการของไซต์ · Data Center Operations Business Program Manager (English, Thai)</div>
+  <div class="note">An independent work sample. Not affiliated with or endorsed by Google. Every vendor, figure and date is synthetic and shown in Thai baht (THB).</div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<main id="main"></main>
+<footer>Work sample by Narissara Khomkhai · narissa-pgm.github.io/Google · Sample data only</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dh"><div><h3 id="dlg-title"></h3><div class="th" id="dlg-th"></div></div><button type="button" id="dlg-x">Close</button></div><div class="db" id="dlg-b"></div></dialog>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+const m=n=>'฿'+fmt(n)+'M';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- SAMPLE DATA ---------- */
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const OPEX=[
+ {k:'crit',n:'Critical facility maintenance',th:'บำรุงรักษาระบบสำคัญ',b:50.0,a:[3.7,3.9,4.1,4.0,4.3,4.2,4.0,4.4,4.1,4.0,4.2],f:4.3,why:'Electrical and mechanical preventive maintenance, run on fixed monthly fees plus call-outs. August call-out for a generator transfer switch pushed the month up.'},
+ {k:'soft',n:'Soft services',th:'บริการทั่วไป',b:9.6,a:[0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8],f:0.8,why:'Cleaning, landscaping, pest control and waste. Fixed monthly fee, steady all year.'},
+ {k:'sec',n:'Security services',th:'บริการรักษาความปลอดภัย',b:15.6,a:[1.2,1.2,1.2,1.2,1.2,1.3,1.3,1.3,1.3,1.3,1.3],f:1.3,why:'Guard force contract. A minimum-wage adjustment from June added about ฿0.1M a month.'},
+ {k:'bms',n:'Building management system service',th:'บริการระบบบริหารอาคาร',b:6.0,a:[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],f:0.5,why:'Monitoring software support and sensor calibration.'},
+ {k:'spare',n:'Spares and consumables',th:'อะไหล่และวัสดุสิ้นเปลือง',b:7.2,a:[0.4,0.5,0.9,0.5,0.6,0.4,0.5,0.7,0.6,0.5,0.6],f:0.6,why:'Filters, belts, lamps and critical spares. March included a planned filter change across all air handlers.'},
+ {k:'train',n:'Training and certification',th:'การฝึกอบรมและใบรับรอง',b:2.4,a:[0.1,0.3,0.2,0.1,0.2,0.3,0.1,0.1,0.2,0.1,0.1],f:0.3,why:'Vendor technician certifications and safety training. Underspent so far, with a December safety refresher planned.'}
+];
+const CAPEX=[
+ {n:'UPS battery replacement, Hall A',th:'เปลี่ยนแบตเตอรี่ UPS อาคาร A',b:18.0,c:17.2,f:17.6,st:'On track',p:85},
+ {n:'Chiller efficiency upgrade',th:'ปรับปรุงประสิทธิภาพเครื่องทำน้ำเย็น',b:32.0,c:21.5,f:33.4,st:'At risk',p:60},
+ {n:'Building management system expansion',th:'ขยายระบบบริหารอาคาร',b:6.5,c:6.1,f:6.3,st:'On track',p:95},
+ {n:'Fire suppression retrofit',th:'ปรับปรุงระบบดับเพลิง',b:9.0,c:2.4,f:9.0,st:'On track',p:25},
+ {n:'Water treatment skid',th:'ระบบบำบัดน้ำ',b:4.0,c:0,f:4.0,st:'Not started',p:0}
+];
+const VENDORS=[
+ {id:'V-01',n:'Siam Critical Power Co.',cat:'Electrical maintenance',sow:'Signed',po:'PO-27-014',pov:22.0,spent:18.9,inv:'1 pending match',ren:'2027-03-31',sla:98,score:4.6},
+ {id:'V-02',n:'Eastern Mechanical Services',cat:'Mechanical maintenance',sow:'Signed',po:'PO-27-015',pov:26.0,spent:24.3,inv:'Up to date',ren:'2027-06-30',sla:96,score:4.3},
+ {id:'V-03',n:'Chon Buri Facility Care',cat:'Soft services',sow:'Signed',po:'PO-27-021',pov:9.6,spent:8.8,inv:'Up to date',ren:'2027-01-31',sla:93,score:3.9},
+ {id:'V-04',n:'Guardline Security Thailand',cat:'Security services',sow:'Signed',po:'PO-27-022',pov:14.4,spent:13.9,inv:'Up to date',ren:'2027-09-30',sla:99,score:4.7},
+ {id:'V-05',n:'Coolwave Chillers Asia',cat:'Chiller upgrade (CAPEX)',sow:'Change order in review',po:'PO-27-031',pov:32.0,spent:21.5,inv:'Change order hold',ren:'Project',sla:88,score:3.5},
+ {id:'V-06',n:'Pro BMS Solutions',cat:'Building management system',sow:'Signed',po:'PO-27-018',pov:12.5,spent:11.6,inv:'Up to date',ren:'2027-12-31',sla:97,score:4.4},
+ {id:'V-07',n:'Gulf Fire Systems',cat:'Fire suppression (CAPEX)',sow:'Signed',po:'PO-27-036',pov:9.0,spent:2.4,inv:'Up to date',ren:'Project',sla:95,score:4.1},
+ {id:'V-08',n:'Aqua Process Engineering',cat:'Water treatment (CAPEX)',sow:'Draft with vendor',po:'Not raised',pov:0,spent:0,inv:'None',ren:'Project',sla:null,score:null}
+];
+const SOWS=[
+ {n:'Soft services renewal 2027',v:'Chon Buri Facility Care',t:'Non-critical',stage:3,due:'2026-12-20',own:'Business PM'},
+ {n:'Water treatment skid install',v:'Aqua Process Engineering',t:'Critical',stage:2,due:'2027-01-10',own:'Business PM'},
+ {n:'Chiller upgrade change order 2',v:'Coolwave Chillers Asia',t:'Critical',stage:4,due:'2026-12-15',own:'Facility Manager'},
+ {n:'Generator load bank testing',v:'Siam Critical Power Co.',t:'Critical',stage:5,due:'2026-12-05',own:'Business PM'},
+ {n:'Pest control add-on, loading dock',v:'Chon Buri Facility Care',t:'Non-critical',stage:6,due:'2026-11-28',own:'Business PM'}
+];
+const SOWSTAGES=['Scope','Draft','Vendor review','Internal review','Approve','Signed'];
+const P2P=[
+ {s:'Request',th:'คำขอ',c:6,d:'Need logged by the facility manager'},
+ {s:'Quotes',th:'ใบเสนอราคา',c:4,d:'Three quotes, or a sole-source note'},
+ {s:'Negotiate',th:'ต่อรอง',c:2,d:'Price, scope and terms agreed'},
+ {s:'PO raised',th:'ออกใบสั่งซื้อ',c:5,d:'Budget line checked first'},
+ {s:'Work done',th:'งานเสร็จ',c:7,d:'Service report signed on site'},
+ {s:'Invoice',th:'ใบแจ้งหนี้',c:9,d:'Received in Thai and English'},
+ {s:'3-way match',th:'ตรวจสอบสามทาง',c:3,d:'PO, receipt and invoice agree'},
+ {s:'Approved',th:'อนุมัติ',c:11,d:'Ready for payment run'}
+];
+const ISSUES=[
+ {id:'I-07',v:'Coolwave Chillers Asia',t:'Chiller crane lift delayed two weeks by permit timing',sev:'High',age:9,st:'Escalated to facility manager',nx:'Joint call with vendor and permits team Dec 9'},
+ {id:'I-08',v:'Chon Buri Facility Care',t:'Night cleaning missed twice in Hall B',sev:'Medium',age:4,st:'Corrective plan received',nx:'Spot checks for two weeks'},
+ {id:'I-09',v:'Siam Critical Power Co.',t:'Invoice quantity does not match service report',sev:'Low',age:3,st:'Credit note requested',nx:'Hold payment line until credit note arrives'},
+ {id:'I-10',v:'Pro BMS Solutions',t:'Sensor calibration certificates late',sev:'Low',age:6,st:'Vendor committed date',nx:'Certificates due Dec 11'}
+];
+const PROJECTS=[
+ {n:'Loading dock canopy repair',b:0.8,st:'Intake',due:'2027-01-15',r:'Low',nx:'Get three quotes'},
+ {n:'Hall B lighting to LED',b:2.1,st:'Intake',due:'2027-02-28',r:'Low',nx:'Confirm energy savings case'},
+ {n:'Guardhouse air conditioning',b:0.4,st:'Planning',due:'2026-12-22',r:'Low',nx:'PO raised Dec 4'},
+ {n:'Spares cage reorganisation',b:0.3,st:'In progress',due:'2026-12-18',r:'Medium',nx:'Labels and bin map in Thai and English'},
+ {n:'Visitor parking signage',b:0.2,st:'In progress',due:'2026-12-12',r:'Low',nx:'Install scheduled Dec 10'},
+ {n:'Generator fuel polishing',b:0.6,st:'Done',due:'2026-11-30',r:'Low',nx:'Closed, invoice matched'}
+];
+const SOPS=[
+ {id:'SOP-01',n:'Write a statement of work',th:'จัดทำขอบเขตงาน',own:'Business PM',trig:'Facility manager confirms a new or renewing service need',t:'3 working days',steps:['Copy the SOW template for critical or non-critical work','Write scope, service levels, site rules and safety needs with the facility manager','Add payment terms and the budget line it will charge','Send to the vendor for review and log comments','Route for internal review and approval','File the signed SOW and set the renewal reminder'],chk:'Facility manager and finance sign off before it goes to the vendor',esc:'Facility manager if scope changes after vendor review'},
+ {id:'SOP-02',n:'Get and compare quotes',th:'ขอและเปรียบเทียบใบเสนอราคา',own:'Business PM',trig:'Approved request above the small-purchase limit',t:'5 working days',steps:['Send the same scope to at least three qualified vendors','Log each quote with price, lead time and exclusions','Compare in one table, in THB, including tax','Negotiate with the preferred vendor','Record the reason for the choice, or a sole-source note'],chk:'Comparison table saved with the request',esc:'Facility manager if fewer than three quotes are possible'},
+ {id:'SOP-03',n:'Raise a purchase order',th:'ออกใบสั่งซื้อ',own:'Business PM',trig:'Quote accepted and budget line confirmed',t:'1 working day',steps:['Check the remaining budget on the line','Create the PO with SOW, quote and delivery date attached','Get approval at the right level','Send the PO to the vendor and log the confirmation'],chk:'PO value matches the accepted quote',esc:'Finance partner if the line is short of budget'},
+ {id:'SOP-04',n:'Review and approve an invoice',th:'ตรวจสอบและอนุมัติใบแจ้งหนี้',own:'Business PM',trig:'Vendor invoice received',t:'2 working days',steps:['Log the invoice on the day it arrives','Match it to the PO and the signed service report','Check quantities, rates and tax','Approve, or return it with the reason in writing','Update the spend tracker'],chk:'PO, receipt and invoice all agree',esc:'Facility manager for any dispute above ฿50,000'},
+ {id:'SOP-05',n:'Update the monthly forecast',th:'ปรับปรุงการพยากรณ์รายเดือน',own:'Business PM',trig:'Third working day of each month',t:'Half a day',steps:['Load actuals from the finance close','Compare budget to actual for every OPEX line and CAPEX project','Ask owners about any line more than 5% off','Update the forecast to year end','Write three plain-language notes for the facility manager'],chk:'Totals tie to the finance close',esc:'Facility manager and finance partner if year-end forecast moves more than 3%'},
+ {id:'SOP-06',n:'Resolve a vendor issue',th:'แก้ไขปัญหากับผู้ให้บริการ',own:'Business PM',trig:'Missed service level, quality problem or billing dispute',t:'Logged same day, plan within 3 days',steps:['Log the issue with date, evidence and severity','Call the vendor contact and agree the facts','Ask for a written corrective plan','Follow up on the agreed date','Close it and note any lessons in the vendor record'],chk:'Issue log updated at each step',esc:'Facility manager for high severity or anything open more than 7 days'},
+ {id:'SOP-07',n:'Prepare a contract renewal',th:'เตรียมต่อสัญญา',own:'Business PM',trig:'90 days before contract end',t:'2 weeks',steps:['Pull a year of performance, spend and issues','Meet the facility manager to renew, rebid or end','Update the SOW for any changed needs','Negotiate terms and raise the new PO'],chk:'No service gap on the renewal date',esc:'Facility manager if the decision is not made 45 days before end'},
+ {id:'SOP-08',n:'Start a small project',th:'เริ่มโครงการขนาดเล็ก',own:'Business PM',trig:'Facility manager assigns a project',t:'1 working day to kick off',steps:['Write a one-paragraph brief with goal, budget and due date','List the vendors, permits and safety steps needed','Add it to the project board','Share a weekly status line until done'],chk:'Brief agreed with the facility manager',esc:'Facility manager if budget or date is at risk'}
+];
+
+/* ---------- THREE KEYS ---------- */
+const VALUES=[
+ ['Focus on the user and all else will follow','The site teams and the people who rely on the servers are the users here. Every process should save them time.'],
+ ['Fast is better than slow','Invoices approved in two days, quotes in five. Vendors paid on time give faster service back.'],
+ ['You can make money without doing evil','Fair quotes, clear contracts and honest records with every vendor.'],
+ ['Great just isn\'t good enough','Each month the forecast and the vendor scores point to one thing to do better.']
+];
+const KEYS={
+ overview:{sm:['One site business plan for OPEX, CAPEX, vendors and small projects','Budget variance, cycle times, service levels and on-time delivery','Built on tools the site already has, in Thai and English','Follows the six duties in the posting, in order','Monthly forecast cycle with a quarterly vendor review','Each month the facility manager reviews the numbers','Change one process at a time when the data shows a gap'],val:[0,1],sw:[['Clear duties in the posting','Steady fixed-fee contracts'],['Several approvals still on email','Forecast updates are manual'],['New site growth in Thailand','Shared templates across APAC sites'],['Permit timing on large works','Vendor capacity in the Eastern Seaboard']]},
+ sow:{sm:['Every critical and non-critical contract has a signed SOW','Days from draft to signature, and SOW changes after signing','Standard templates with site rules already written in','Clear scope protects uptime and budget','Draft within 3 working days of the request','Review change orders each month','Update templates when the same change repeats'],val:[0,2],sw:[['Templates for critical and non-critical work','Facility manager reviews scope early'],['Change orders on the chiller project','Thai and English versions drift apart'],['One bilingual template set','Reuse lessons across sites'],['Scope gaps found after signing','Late vendor review delays start dates']]},
+ p2p:{sm:['Quote to pay runs on one tracker','Quote turnaround, PO accuracy and invoice cycle time','Three quotes as the norm, with a sole-source note when not','Clean records keep vendors paid and audits easy','Quotes in 5 days, invoices in 2','Weekly look at anything older than target','Raise the small-purchase limit only if the data supports it'],val:[1,2],sw:[['Three-way match on every invoice','One tracker for all stages'],['Invoice holds on change orders','Thai-only invoices need translation'],['Bilingual invoice checklist for vendors','Early payment terms where useful'],['Late payments hurt vendor goodwill','Duplicate invoices']]},
+ budget:{sm:['One forecast for every OPEX line and CAPEX project','Variance to budget by line, and forecast accuracy','Monthly update in half a day','Ties directly to finance close','Update on the third working day','Compare forecast with actual each quarter','Move funds early when a line is clearly over or under'],val:[1,3],sw:[['Fixed-fee contracts make OPEX steady','Clear CAPEX project owners'],['Chiller project trending over budget','Training spend is behind plan'],['Energy savings from the chiller upgrade','Better spares planning'],['Baht and import price swings','Late change orders']]},
+ vendors:{sm:['Every vendor has a scorecard and one owner','Service level, quality, invoice accuracy and response time','Quarterly review in a one-hour meeting','Strong vendors keep the site running','Issues logged the same day','Quarterly scorecard review','Rebid when a score stays below 3.5 for two quarters'],val:[2,0],sw:[['Most vendors above 4 out of 5','Same-day issue logging'],['Chiller vendor below target','Some certificates arrive late'],['Local vendors growing in the region','Shared scorecards across sites'],['Key-person risk at small vendors','Labour cost changes']]},
+ projects:{sm:['Each small project has a brief, budget and due date','On-time and on-budget delivery','Weekly one-line status','Clears the facility manager\'s backlog','Kick off within one day of assignment','Close-out note for each project','Adjust the intake form after every five projects'],val:[1,3],sw:[['Simple board everyone can read','Quick kick-off'],['Projects compete with daily work','Some quotes take longer than planned'],['Bundle small jobs for better prices','Use the same vendors as main contracts'],['Permits and safety steps missed','Scope creep']]},
+ sop:{sm:['Eight standard procedures cover the core duties','Time per procedure and how often it is followed','One page each, in Thai and English','Makes the work repeatable and easy to hand over','Review each SOP every six months','Ask users what slows them down','Update the SOP before changing the tool'],val:[0,3],sw:[['Clear owners and triggers','Short, numbered steps'],['Not yet tested with every vendor','Some steps rely on email'],['Training for new site staff','Template sharing across sites'],['Procedures drift if not reviewed','Workarounds under time pressure']]}
+};
+const SMLAB=['Specific','Measurable','Achievable','Relevant','Time-bound','Evaluate','Readjust'];
+function keysBar(id){return `<div class="keys" aria-label="Three keys"><button class="key" data-k="${id}:sm"><b>SMARTER</b> plan</button><button class="key" data-k="${id}:val"><b>Values</b> in practice</button><button class="key" data-k="${id}:sw"><b>SWOT</b> view</button></div>`}
+function keyPopup(id,kind){
+ const K=KEYS[id];
+ if(kind==='sm') return {t:'SMARTER plan',th:'แผน SMARTER',b:`<div class="sm">${K.sm.map((x,i)=>`<div><b>${SMLAB[i][0]}</b>${SMLAB[i]}<br><span style="color:var(--soft)">${esc(x)}</span></div>`).join('')}</div>`};
+ if(kind==='val') return {t:'Values in practice',th:'ค่านิยมในการทำงาน',b:'<p class="lead">From Google’s published “Ten things we know to be true”, applied to this work.</p>'+K.val.map(i=>`<div class="val"><b>${esc(VALUES[i][0])}</b><br>${esc(VALUES[i][1])}</div>`).join('')};
+ const L=[['Strengths','s1'],['Gaps to close','s2'],['Opportunities','s3'],['Threats','s4']];
+ return {t:'SWOT view',th:'การวิเคราะห์ SWOT',b:`<div class="sw">${K.sw.map((a,i)=>`<div class="${L[i][1]}"><h5>${L[i][0]}</h5><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`};
+}
+
+/* ---------- CALCS ---------- */
+const ytd=o=>o.a.reduce((s,x)=>s+x,0);
+const fy=o=>ytd(o)+o.f;
+const opexB=OPEX.reduce((s,o)=>s+o.b,0), opexF=OPEX.reduce((s,o)=>s+fy(o),0), opexY=OPEX.reduce((s,o)=>s+ytd(o),0);
+const capB=CAPEX.reduce((s,o)=>s+o.b,0), capF=CAPEX.reduce((s,o)=>s+o.f,0), capC=CAPEX.reduce((s,o)=>s+o.c,0);
+const pct=(a,b)=>((a-b)/b*100);
+const monthly=MONTHS.map((_,i)=>OPEX.reduce((s,o)=>s+(i<11?o.a[i]:o.f),0));
+const mBud=opexB/12;
+
+/* ---------- CHARTS ---------- */
+function lineChart(w,h,big){
+ const pad=big?40:22,max=8.5,min=6.0,X=i=>pad+i*(w-pad-10)/11,Y=v=>h-pad-(v-min)/(max-min)*(h-pad-12);
+ let s=`<svg viewBox="0 0 ${w} ${h}" class="thumb" role="img" aria-label="Monthly OPEX actual and forecast against budget">`;
+ [6,7,8].forEach(v=>{s+=`<line x1="${pad}" x2="${w-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e9ee"/>`;if(big)s+=`<text x="${pad-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5a6b78">${v}</text>`});
+ s+=`<line x1="${pad}" x2="${w-8}" y1="${Y(mBud)}" y2="${Y(mBud)}" stroke="#b7791f" stroke-width="2" stroke-dasharray="5 4"/>`;
+ const pts=monthly.slice(0,11).map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+ s+=`<polyline points="${pts}" fill="none" stroke="#1f5f8b" stroke-width="2"/>`;
+ s+=`<line x1="${X(10)}" y1="${Y(monthly[10])}" x2="${X(11)}" y2="${Y(monthly[11])}" stroke="#1f5f8b" stroke-width="2" stroke-dasharray="3 3"/>`;
+ monthly.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${big?4:2.5}" fill="${i<11?'#1f5f8b':'#fff'}" stroke="#1f5f8b" stroke-width="2"><title>${MONTHS[i]} ${i<11?'actual':'forecast'} ฿${v.toFixed(1)}M</title></circle>`;if(big)s+=`<text x="${X(i)}" y="${h-pad+16}" font-size="11" text-anchor="middle" fill="#5a6b78">${MONTHS[i]}</text>`});
+ return s+'</svg>';
+}
+function capChart(w,h,big){
+ const pad=big?240:8,rowh=(h-10)/CAPEX.length,max=big?44:36,X=v=>pad+v/max*(w-pad-14);
+ let s=`<svg viewBox="0 0 ${w} ${h}" class="thumb" role="img" aria-label="CAPEX budget, committed and forecast by project">`;
+ CAPEX.forEach((c,i)=>{const y=5+i*rowh;
+  if(big)s+=`<text x="${pad-8}" y="${y+rowh/2+4}" font-size="12" text-anchor="end" fill="#1f2a33">${esc(c.n)}</text>`;
+  s+=`<rect x="${pad}" y="${y+rowh*.2}" width="${X(c.b)-pad}" height="${rowh*.6}" rx="3" fill="#e8f1f8"/>`;
+  s+=`<rect x="${pad}" y="${y+rowh*.32}" width="${Math.max(0,X(c.c)-pad)}" height="${rowh*.36}" rx="3" fill="#1f5f8b"><title>${esc(c.n)} committed ฿${c.c}M of ฿${c.b}M</title></rect>`;
+  s+=`<line x1="${X(c.f)}" x2="${X(c.f)}" y1="${y+rowh*.12}" y2="${y+rowh*.88}" stroke="${c.f>c.b?'#a8433d':'#2a7d74'}" stroke-width="3"/>`;
+  if(big)s+=`<text x="${X(Math.max(c.b,c.f))+6}" y="${y+rowh/2+4}" font-size="11" fill="#5a6b78">฿${c.f}M forecast</text>`;});
+ return s+'</svg>';
+}
+const CHARTS={
+ opex:{t:'Monthly OPEX against budget',th:'ค่าใช้จ่ายดำเนินงานรายเดือนเทียบงบประมาณ',f:()=>lineChart(720,320,true)+`<div class="legend"><span><i style="background:#1f5f8b"></i>Actual, then December forecast</span><span><i style="background:#b7791f"></i>Monthly budget ฿${mBud.toFixed(1)}M</span></div><p>Spending stayed under the monthly budget in ${monthly.slice(0,11).filter(v=>v<=mBud).length} of 11 months so far. March carried a planned filter change and August a generator transfer switch call-out. December holds a safety training refresher.</p>`},
+ capex:{t:'CAPEX by project',th:'งบลงทุนรายโครงการ',f:()=>capChart(720,260,true)+`<div class="legend"><span><i style="background:#e8f1f8;height:8px"></i>Budget</span><span><i style="background:#1f5f8b"></i>Committed</span><span><i style="background:#2a7d74"></i>Forecast within budget</span><span><i style="background:#a8433d"></i>Forecast over budget</span></div><p>The chiller upgrade is the only project forecast over budget, by ฿1.4M, because of a crane lift change order. Underspends on the UPS and building management projects cover ฿0.6M, leaving total CAPEX ฿0.8M over until the change order 2 decision.</p>`}
+};
+
+/* ---------- PAGES ---------- */
+const PAGES=[
+ {id:'overview',t:'Overview',th:'ภาพรวม',subs:[['ov-kpi','Site at a glance'],['ov-duties','The six duties'],['ov-month','This month’s three notes']]},
+ {id:'sow',t:'Statements of work',th:'ขอบเขตงาน',subs:[['sow-pipe','SOW pipeline'],['sow-std','What every SOW includes']]},
+ {id:'p2p',t:'Quotes, POs, invoices',th:'ใบเสนอราคา ใบสั่งซื้อ ใบแจ้งหนี้',subs:[['p2p-flow','Quote to pay flow'],['p2p-time','Cycle times']]},
+ {id:'budget',t:'Budget and forecast',th:'งบประมาณและการพยากรณ์',subs:[['bud-opex','OPEX by line'],['bud-capex','CAPEX by project'],['bud-charts','Charts']]},
+ {id:'vendors',t:'Vendors',th:'ผู้ให้บริการ',subs:[['ven-score','Vendor scorecard'],['ven-issues','Issue log']]},
+ {id:'projects',t:'Small projects',th:'โครงการขนาดเล็ก',subs:[['prj-board','Project board']]},
+ {id:'sop',t:'SOP library',th:'คู่มือการปฏิบัติงาน',subs:[['sop-list','Eight procedures']]}
+];
+const pill=(txt,c)=>`<span class="pill p-${c}">${esc(txt)}</span>`;
+function header(p,duty,lead){return `<span class="duty">${duty}</span><h2>${p.t}<span class="th">${p.th}</span></h2><p class="lead">${lead}</p>${keysBar(p.id)}`}
+
+function pgOverview(p){
+ const ov=pct(opexF,opexB), cv=pct(capF,capB);
+ const duties=[
+  ['Prepare statements of work for critical and non-critical facility operations contracts','sow'],
+  ['Get vendor price quotes, negotiate, prepare purchase orders, and review and approve invoices','p2p'],
+  ['Manage facility operation and maintenance expenses, including OPEX and CAPEX forecasting and budgeting','budget'],
+  ['Work with support service vendors to resolve conflicts and issues under the facility manager’s direction','vendors'],
+  ['Serve as the point of contact for small to medium projects assigned by the facility manager','projects'],
+  ['Standard procedures that make all of the above repeatable','sop']];
+ return header(p,'How the plan fits together','One place for the business side of a data center site: what we have agreed with vendors, what we are spending, what is waiting for approval and what is next. Each page follows one duty from the posting, in the same order.')+
+ `<h3 id="ov-kpi">Site at a glance<span class="th">ภาพรวมของไซต์</span></h3>
+ <div class="grid g4">
+  <div class="card kpi click" data-x="kpi-opex" tabindex="0"><div class="l">OPEX forecast, full year</div><div class="v">${m(opexF)}</div><div class="s ${ov<=0?'ok':'warn'}">${ov>0?'+':''}${ov.toFixed(1)}% against ${m(opexB)} budget</div><div class="more">Details</div></div>
+  <div class="card kpi click" data-x="kpi-capex" tabindex="0"><div class="l">CAPEX forecast, five projects</div><div class="v">${m(capF)}</div><div class="s ${cv<=0?'ok':'warn'}">${cv>=0?'+':''}${cv.toFixed(1)}% against ${m(capB)} budget</div><div class="more">Details</div></div>
+  <div class="card kpi click" data-x="kpi-inv" tabindex="0"><div class="l">Invoice approval time</div><div class="v">1.8 days</div><div class="s ok">Target 2 working days</div><div class="more">Details</div></div>
+  <div class="card kpi click" data-x="kpi-ven" tabindex="0"><div class="l">Vendors meeting service levels</div><div class="v">6 of 7</div><div class="s warn">Chiller vendor at 88%</div><div class="more">Details</div></div>
+ </div>
+ <h3 id="ov-duties">The six duties<span class="th">หน้าที่หลักหกด้าน</span></h3>
+ <div class="grid g3">${duties.map((d,i)=>`<div class="card click" data-go="${d[1]}" tabindex="0"><div class="duty">${i<5?'Duty '+(i+1):'Supporting'}</div><div>${esc(d[0])}</div><div class="more">Open ${PAGES.find(x=>x.id===d[1]).t}</div></div>`).join('')}</div>
+ <h3 id="ov-month">This month’s three notes for the facility manager<span class="th">สามประเด็นสำหรับผู้จัดการอาคาร</span></h3>
+ <div class="grid g3">
+  <div class="card"><b class="warn">Chiller upgrade</b><br>Forecast ฿1.4M over budget after the crane lift change order. Underspends elsewhere cover ฿0.6M. A decision on change order 2 is needed by Dec 15.</div>
+  <div class="card"><b class="ok">OPEX on track</b><br>Year-end forecast is ${m(opexF)}, ${Math.abs(ov).toFixed(1)}% ${ov<=0?'under':'over'} budget. Training spend is low until the December safety refresher.</div>
+  <div class="card"><b>Renewal coming</b><br>Soft services contract ends Jan 31. The new SOW is in vendor review, with two spot-check findings added to scope.</div>
+ </div>`;
+}
+function pgSow(p){
+ return header(p,'Duty 1','Every contract starts with a clear statement of work. The pipeline shows where each one stands, from scope to signature, so nothing starts without agreement.')+
+ `<h3 id="sow-pipe">SOW pipeline<span class="th">สถานะขอบเขตงาน</span></h3>
+ <div class="tw"><table><thead><tr><th>Statement of work</th><th>Vendor</th><th>Type</th><th>Stage</th><th>Progress</th><th>Due</th></tr></thead><tbody>
+ ${SOWS.map((s,i)=>`<tr class="click" data-x="sow-${i}" tabindex="0"><td>${esc(s.n)}</td><td>${esc(s.v)}</td><td>${pill(s.t,s.t==='Critical'?'bad':'info')}</td><td>${SOWSTAGES[s.stage-1]}</td><td style="min-width:110px"><div class="bar"><i style="width:${s.stage/6*100}%"></i></div></td><td>${s.due}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h3 id="sow-std">What every SOW includes<span class="th">องค์ประกอบของขอบเขตงาน</span></h3>
+ <div class="grid g4">
+ ${[['Scope and service levels','Work to be done, response times and uptime needs, written so both sides read it the same way.','sow-scope'],['Site rules and safety','Access, permits, work hours and safety steps for a live data center.','sow-safe'],['Price and payment','Rates, fixed fees, call-out charges and payment terms, tied to one budget line.','sow-price'],['Change and exit','How changes are requested and priced, and how the contract ends cleanly.','sow-change']].map(c=>`<div class="card click" data-x="${c[2]}" tabindex="0"><b>${c[0]}</b><div style="font-size:14px;color:var(--soft)">${c[1]}</div><div class="more">Checklist</div></div>`).join('')}
+ </div>`;
+}
+function pgP2p(p){
+ return header(p,'Duty 2','One tracker follows each request from the first quote to the approved invoice. The numbers show how many items sit at each stage today.')+
+ `<h3 id="p2p-flow">Quote to pay flow<span class="th">ขั้นตอนตั้งแต่ขอราคาถึงอนุมัติจ่าย</span></h3>
+ <div class="flow">${P2P.map((s,i)=>`<div class="step click" data-x="p2p-${i}" tabindex="0"><div class="c">${s.c}</div><div class="t">${s.s}</div><div class="d">${s.th}</div></div>`).join('')}</div>
+ <p class="lead" style="margin-top:8px">Click a stage to see what happens there and the check that moves an item forward.</p>
+ <h3 id="p2p-time">Cycle times against target<span class="th">ระยะเวลาเทียบเป้าหมาย</span></h3>
+ <div class="tw"><table><thead><tr><th>Step</th><th class="n">Target</th><th class="n">Last 90 days</th><th>Status</th><th>What helps</th></tr></thead><tbody>
+ <tr><td>Quotes received and compared</td><td class="n">5 days</td><td class="n">4.6 days</td><td>${pill('On target','ok')}</td><td>Same scope sent to every vendor</td></tr>
+ <tr><td>PO raised after quote accepted</td><td class="n">1 day</td><td class="n">1.2 days</td><td>${pill('Close','warn')}</td><td>Budget line checked before the quote is accepted</td></tr>
+ <tr><td>Invoice approved after receipt</td><td class="n">2 days</td><td class="n">1.8 days</td><td>${pill('On target','ok')}</td><td>Signed service report attached by the vendor</td></tr>
+ <tr><td>Invoices returned for errors</td><td class="n">under 5%</td><td class="n">6.5%</td><td>${pill('Above target','bad')}</td><td>Bilingual invoice checklist for vendors</td></tr>
+ </tbody></table></div>`;
+}
+function pgBudget(p){
+ return header(p,'Duty 3','OPEX and CAPEX in one view: budget, spent to date and forecast to year end. Fixed-fee contracts keep OPEX steady, so most attention goes to CAPEX projects and change orders.')+
+ `<h3 id="bud-opex">OPEX by line, fiscal year<span class="th">ค่าใช้จ่ายดำเนินงานรายบรรทัด</span></h3>
+ <div class="tw"><table><thead><tr><th>Line</th><th class="n">Budget</th><th class="n">Spent Jan to Nov</th><th class="n">Forecast full year</th><th class="n">Variance</th></tr></thead><tbody>
+ ${OPEX.map(o=>{const v=fy(o)-o.b;return `<tr class="click" data-x="opex-${o.k}" tabindex="0"><td>${o.n}<br><span style="font-size:12px;color:var(--soft)">${o.th}</span></td><td class="n">${m(o.b)}</td><td class="n">${m(ytd(o))}</td><td class="n">${m(fy(o))}</td><td class="n ${v>0?'bad':'ok'}">${v>0?'+':''}${v.toFixed(1)}</td></tr>`}).join('')}
+ <tr><td><b>Total OPEX</b></td><td class="n"><b>${m(opexB)}</b></td><td class="n"><b>${m(opexY)}</b></td><td class="n"><b>${m(opexF)}</b></td><td class="n ${opexF>opexB?'bad':'ok'}"><b>${(opexF-opexB).toFixed(1)}</b></td></tr>
+ </tbody></table></div>
+ <h3 id="bud-capex">CAPEX by project<span class="th">งบลงทุนรายโครงการ</span></h3>
+ <div class="tw"><table><thead><tr><th>Project</th><th class="n">Budget</th><th class="n">Committed</th><th class="n">Forecast</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+ ${CAPEX.map((c,i)=>`<tr class="click" data-x="cap-${i}" tabindex="0"><td>${c.n}<br><span style="font-size:12px;color:var(--soft)">${c.th}</span></td><td class="n">${m(c.b)}</td><td class="n">${m(c.c)}</td><td class="n ${c.f>c.b?'bad':''}">${m(c.f)}</td><td style="min-width:100px"><div class="bar"><i style="width:${c.p}%"></i></div></td><td>${pill(c.st,c.st==='At risk'?'bad':c.st==='Not started'?'info':'ok')}</td></tr>`).join('')}
+ <tr><td><b>Total CAPEX</b></td><td class="n"><b>${m(capB)}</b></td><td class="n"><b>${m(capC)}</b></td><td class="n"><b>${m(capF)}</b></td><td></td><td></td></tr>
+ </tbody></table></div>
+ <h3 id="bud-charts">Charts<span class="th">แผนภูมิ</span></h3>
+ <div class="grid g2">
+  <div class="card click thumbwrap" data-c="opex" tabindex="0"><span class="zoom">Enlarge</span><b style="font-size:14px">Monthly OPEX against budget</b>${lineChart(360,140,false)}</div>
+  <div class="card click thumbwrap" data-c="capex" tabindex="0"><span class="zoom">Enlarge</span><b style="font-size:14px">CAPEX by project</b>${capChart(360,140,false)}</div>
+ </div>`;
+}
+function pgVendors(p){
+ return header(p,'Duty 4','A scorecard for each support service vendor and one issue log. Issues are logged the same day and worked with the vendor under the facility manager’s direction.')+
+ `<h3 id="ven-score">Vendor scorecard<span class="th">ผลการประเมินผู้ให้บริการ</span></h3>
+ <div class="tw"><table><thead><tr><th>Vendor</th><th>Service</th><th>SOW</th><th class="n">PO value</th><th class="n">Spent</th><th>Invoices</th><th class="n">Service level</th><th class="n">Score</th></tr></thead><tbody>
+ ${VENDORS.map((v,i)=>`<tr class="click" data-x="ven-${i}" tabindex="0"><td>${v.n}</td><td>${v.cat}</td><td>${pill(v.sow,v.sow==='Signed'?'ok':'warn')}</td><td class="n">${v.pov?m(v.pov):'n/a'}</td><td class="n">${v.spent?m(v.spent):'n/a'}</td><td>${v.inv}</td><td class="n ${v.sla!==null&&v.sla<90?'bad':''}">${v.sla===null?'n/a':v.sla+'%'}</td><td class="n">${v.score===null?'n/a':v.score.toFixed(1)}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h3 id="ven-issues">Issue log<span class="th">บันทึกปัญหา</span></h3>
+ <div class="tw"><table><thead><tr><th>ID</th><th>Vendor</th><th>Issue</th><th>Severity</th><th class="n">Days open</th><th>Status</th><th>Next step</th></tr></thead><tbody>
+ ${ISSUES.map(x=>`<tr><td>${x.id}</td><td>${x.v}</td><td>${x.t}</td><td>${pill(x.sev,x.sev==='High'?'bad':x.sev==='Medium'?'warn':'info')}</td><td class="n">${x.age}</td><td>${x.st}</td><td>${x.nx}</td></tr>`).join('')}
+ </tbody></table></div>`;
+}
+function pgProjects(p){
+ const cols=['Intake','Planning','In progress','Done'];
+ return header(p,'Duty 5','Small and medium projects from the facility manager, each with a short brief, a budget and a due date. One weekly status line keeps everyone informed.')+
+ `<h3 id="prj-board">Project board<span class="th">กระดานโครงการ</span></h3>
+ <div class="board">${cols.map(c=>`<div class="col"><h4>${c}</h4>${PROJECTS.filter(x=>x.st===c).map(x=>`<div class="tk"><b>${x.n}</b><div class="m">${m(x.b)} · due ${x.due} · risk ${x.r}</div><div class="m">Next: ${x.nx}</div></div>`).join('')||'<div class="m" style="padding:4px">None</div>'}</div>`).join('')}</div>`;
+}
+function pgSop(p){
+ return header(p,'Supporting all duties','Eight short procedures that make the core work repeatable. Each one lists the owner, what starts it, the steps, the standard time, the check and when to escalate.')+
+ `<h3 id="sop-list">Eight procedures<span class="th">ขั้นตอนการปฏิบัติงานแปดเรื่อง</span></h3>
+ <div class="soplist">${SOPS.map((s,i)=>`<div class="card sop click" data-x="sop-${i}" tabindex="0"><div class="no">${s.id}</div><div class="nm">${s.n}</div><div style="font-size:12.5px;color:var(--soft)">${s.th}</div><div class="tm">${s.t}</div><div class="more">Open procedure</div></div>`).join('')}</div>`;
+}
+const RENDER={overview:pgOverview,sow:pgSow,p2p:pgP2p,budget:pgBudget,vendors:pgVendors,projects:pgProjects,sop:pgSop};
+
+/* ---------- POPUP DETAILS ---------- */
+function detail(k){
+ let r;
+ if(k==='kpi-opex') return {t:'OPEX forecast',th:'การพยากรณ์ค่าใช้จ่ายดำเนินงาน',b:`<div class="meta"><div><b>Budget</b>${m(opexB)}</div><div><b>Spent Jan to Nov</b>${m(opexY)}</div><div><b>Forecast full year</b>${m(opexF)}</div><div><b>Variance</b>${(opexF-opexB)>0?'+':''}฿${(opexF-opexB).toFixed(1)}M</div></div><p>Most lines run on fixed monthly fees, so the forecast moves only with call-outs, spares and training. The largest swing this year was an August generator transfer switch call-out.</p>`};
+ if(k==='kpi-capex') return {t:'CAPEX forecast',th:'การพยากรณ์งบลงทุน',b:`<div class="meta"><div><b>Budget</b>${m(capB)}</div><div><b>Committed</b>${m(capC)}</div><div><b>Forecast</b>${m(capF)}</div><div><b>Projects</b>5</div></div><p>The chiller upgrade is forecast ฿1.4M over budget. The fire suppression and water treatment projects are on budget, and smaller underspends on the UPS and building management projects cover part of the gap.</p>`};
+ if(k==='kpi-inv') return {t:'Invoice approval time',th:'ระยะเวลาอนุมัติใบแจ้งหนี้',b:`<p>Average working days from receipt to approval over the last 90 days. The target is two days. The main reason for returns is quantities that do not match the service report, so the bilingual invoice checklist targets that first.</p>`};
+ if(k==='kpi-ven') return {t:'Vendors meeting service levels',th:'ผู้ให้บริการที่ผ่านเกณฑ์บริการ',b:`<p>Six of seven active vendors are at or above 90% of agreed service levels. The chiller vendor is at 88%, mostly from the delayed crane lift. A joint call with the permits team is set for December 9.</p>`};
+ if(r=k.match(/^sow-(\d)$/)){const s=SOWS[+r[1]];return {t:s.n,th:'ขอบเขตงาน',b:`<div class="meta"><div><b>Vendor</b>${s.v}</div><div><b>Type</b>${s.t}</div><div><b>Stage</b>${SOWSTAGES[s.stage-1]} (${s.stage} of 6)</div><div><b>Due</b>${s.due}</div><div><b>Owner</b>${s.own}</div></div><p><b>Stages</b></p><ol>${SOWSTAGES.map((x,i)=>`<li${i<s.stage?' style="color:var(--teal)"':''}>${x}${i<s.stage?' (done)':''}</li>`).join('')}</ol>`}}
+ const sowc={'sow-scope':['Scope and service levels',['Work included and excluded, with a site map where useful','Response and repair times by priority','Uptime and redundancy needs that the work must respect','Reporting the vendor sends after each visit']],'sow-safe':['Site rules and safety',['Access, badges and escorts','Permits to work and method statements','Live-site work windows','Safety training and personal protective equipment']],'sow-price':['Price and payment',['Fixed fees, rates and call-out charges in THB','Tax treatment','Payment terms and invoice format in Thai and English','The budget line it charges']],'sow-change':['Change and exit',['How changes are requested, priced and approved','Notice period and handover duties','Return of keys, data and spares','Final invoice and close-out']]};
+ if(sowc[k]) return {t:sowc[k][0],th:'รายการตรวจสอบ',b:`<ol>${sowc[k][1].map(x=>`<li>${x}</li>`).join('')}</ol>`};
+ if(r=k.match(/^p2p-(\d)$/)){const s=P2P[+r[1]];const ck=['Need is clear and within an approved budget line','At least three comparable quotes, or a sole-source note','Agreed price is inside the budget line','PO value matches the accepted quote','Service report is signed on site','Invoice is logged on the day it arrives','PO, receipt and invoice agree','Approved items go to the next payment run'];return {t:s.s,th:s.th,b:`<div class="meta"><div><b>Items here today</b>${s.c}</div><div><b>What happens</b>${s.d}</div></div><p><b>Check to move forward</b><br>${ck[+r[1]]}</p>`}}
+ if(r=k.match(/^opex-(\w+)$/)){const o=OPEX.find(x=>x.k===r[1]);const mx=Math.max(...o.a,o.f);return {t:o.n,th:o.th,b:`<div class="meta"><div><b>Budget</b>${m(o.b)}</div><div><b>Forecast full year</b>${m(fy(o))}</div></div><p>${o.why}</p><svg viewBox="0 0 360 90" class="thumb" role="img" aria-label="Monthly spend">${[...o.a,o.f].map((v,i)=>`<rect x="${6+i*29}" y="${80-v/mx*70}" width="20" height="${v/mx*70}" rx="3" fill="${i<11?'#1f5f8b':'#b8cfe0'}"><title>${MONTHS[i]} ฿${v}M</title></rect>`).join('')}</svg><div class="legend"><span><i style="background:#1f5f8b"></i>Actual</span><span><i style="background:#b8cfe0"></i>December forecast</span></div>`}}
+ if(r=k.match(/^cap-(\d)$/)){const c=CAPEX[+r[1]];const notes=['Batteries delivered and two of three strings replaced. Final string in January.','Crane lift moved two weeks by permit timing, which added standby costs. Change order 2 is in review.','Sensors installed. Calibration certificates due December 11.','Design approved. Work starts after the year-end change freeze.','SOW in draft with the vendor. PO to be raised in January.'];return {t:c.n,th:c.th,b:`<div class="meta"><div><b>Budget</b>${m(c.b)}</div><div><b>Committed</b>${m(c.c)}</div><div><b>Forecast</b>${m(c.f)}</div><div><b>Status</b>${c.st}</div></div><p>${notes[+r[1]]}</p>`}}
+ if(r=k.match(/^ven-(\d)$/)){const v=VENDORS[+r[1]];return {t:v.n,th:'ผู้ให้บริการ',b:`<div class="meta"><div><b>Service</b>${v.cat}</div><div><b>SOW</b>${v.sow}</div><div><b>PO</b>${v.po}</div><div><b>Renewal</b>${v.ren}</div><div><b>Service level</b>${v.sla===null?'Not started':v.sla+'%'}</div><div><b>Score out of 5</b>${v.score===null?'Not started':v.score}</div></div><p>Scorecards cover service level, quality of work, invoice accuracy and response time. They are reviewed with each vendor once a quarter.</p>`}}
+ if(r=k.match(/^sop-(\d)$/)){const s=SOPS[+r[1]];return {t:s.id+' · '+s.n,th:s.th,b:`<div class="meta"><div><b>Owner</b>${s.own}</div><div><b>Standard time</b>${s.t}</div><div><b>Trigger</b>${s.trig}</div><div><b>Check</b>${s.chk}</div></div><p><b>Steps</b></p><ol>${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Escalate to</b><br>${s.esc}</p>`}}
+ return null;
+}
+
+/* ---------- SHELL ---------- */
+const nav=$('#tabs'),main=$('#main'),dlg=$('#dlg');
+let cur='overview';
+nav.innerHTML=PAGES.map(p=>`<div class="tab"><button data-go="${p.id}">${p.t}<small>${p.th}</small></button><div class="dd"><div class="here" data-here="${p.id}"></div>${p.subs.map(s=>`<button data-go="${p.id}" data-sub="${s[0]}">${s[1]}</button>`).join('')}</div></div>`).join('');
+main.innerHTML=PAGES.map((p,i)=>{const pv=PAGES[i-1],nx=PAGES[i+1];return `<section class="page" id="pg-${p.id}">${RENDER[p.id](p)}<div class="pn">${pv?`<button data-go="${pv.id}"><small>Previous</small>${pv.t}</button>`:'<span></span>'}${nx?`<button data-go="${nx.id}"><small>Next</small>${nx.t}</button>`:`<button data-go="${PAGES[0].id}"><small>Back to start</small>${PAGES[0].t}</button>`}</div></section>`}).join('');
+function show(id,sub,instant){
+ const go=()=>{
+  cur=id;
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+id));
+  nav.querySelectorAll('.tab>button').forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  nav.querySelectorAll('[data-here]').forEach(h=>h.textContent=h.dataset.here===id?'You are here':'');
+  const t=sub?document.getElementById(sub):null;
+  const y=t?t.getBoundingClientRect().top+window.pageYOffset-nav.offsetHeight-10:0;
+  window.scrollTo({top:y,behavior:'instant'});
+  if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+  main.classList.remove('fade');
+ };
+ if(instant){go();return}
+ main.classList.add('fade');setTimeout(go,180);
+}
+function openDlg(o){
+ $('#dlg-title').textContent=o.t;$('#dlg-th').textContent=o.th||'';$('#dlg-b').innerHTML=o.b;
+ if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+}
+$('#dlg-x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go,g.dataset.sub);g.blur();return}
+ const x=e.target.closest('[data-x]');if(x){const o=detail(x.dataset.x);if(o)openDlg(o);return}
+ const c=e.target.closest('[data-c]');if(c){const o=CHARTS[c.dataset.c];openDlg({t:o.t,th:o.th,b:o.f()});return}
+ const k=e.target.closest('[data-k]');if(k){const [id,kind]=k.dataset.k.split(':');openDlg(keyPopup(id,kind));return}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[tabindex="0"]')){e.preventDefault();e.target.click()}});
+const start=(location.hash||'').slice(1);
+show(PAGES.some(p=>p.id===start)?start:'overview',null,true);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&PAGES.some(p=>p.id===h))show(h)});
+})();
+</script>
+</body>
+</html>
